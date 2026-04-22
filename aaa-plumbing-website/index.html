@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<!--
+  AAA Advanced Plumbing LLC - Single-page local service landing
+  Features: hero, services, about, testimonials, FAQ, contact form integrated with Web3Forms (AJAX, stays on page).
+  Built by Alo Michael as a portfolio project.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAA Advanced Plumbing LLC | 24/7 Emergency Plumber in Tulsa, OK</title>
+
+  <!-- Basic SEO -->
+  <meta name="description" content="AAA Advanced Plumbing LLC provides 24/7 emergency plumbing, leak repair, drain cleaning and water heater services for homes and businesses in Tulsa, OK and surrounding areas.">
+  <meta name="keywords" content="Tulsa emergency plumber, plumbing services Tulsa OK, drain cleaning Tulsa, water heater repair Tulsa">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Basic reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      color: #111827;
+      background-color: #f3f4f6;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Layout */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #020617;
+      color: #f9fafb;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #e5e7eb;
+      padding-bottom: 0.15rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.1rem;
+      width: 0%;
+      height: 2px;
+      background: #38bdf8;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #f9fafb;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.3);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at top left, #1d4ed8 0, #020617 55%);
+      color: #f9fafb;
+      padding: 3.5rem 0 3rem;
+      overflow: hidden;
+    }
+
+    /* optional subtle plumbing pattern overlay (only shows if you add an image with this name) */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url("plumbing-pipes-pattern.png"); /* optional file */
+      background-size: 260px 260px;
+      background-repeat: repeat;
+      pointer-events: none;
+    }
+
+    .hero > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .hero-sub {
+      color: #e5e7eb;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+      max-width: 480px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-phone {
+      font-weight: 600;
+      color: #f9fafb;
+      font-size: 1rem;
+    }
+
+    .hero-phone span {
+      color: #22c55e;
+      font-weight: 700;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      width: 100%;
+    }
+
+    .hero-card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      font-size: 0.86rem;
+      color: #e5e7eb;
+    }
+
+    .hero-card li + li {
+      margin-top: 0.35rem;
+    }
+
+    .hero-card li::before {
+      content: "✓";
+      color: #22c55e;
+      margin-right: 0.4rem;
+    }
+
+    .hero-image-wrapper {
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto;
+      padding: 0.75rem;
+      border-radius: 1.2rem;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.6);
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      border-radius: 0.9rem;
+      display: block;
+    }
+
+    /* Section base */
+    section {
+      padding: 3rem 0;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    section p.section-subtitle {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 2.2rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border-radius: 0.9rem;
+      padding: 1.4rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+      border-color: #bfdbfe;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0284c7;
+      margin-bottom: 0.35rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-meta {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    /* About / Why choose us */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-text h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-text p {
+      margin-bottom: 0.7rem;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .about-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .about-point {
+      font-size: 0.86rem;
+      color: #374151;
+    }
+
+    .about-point::before {
+      content: "•";
+      color: #0ea5e9;
+      font-weight: 700;
+      margin-right: 0.3rem;
+    }
+
+    .about-card {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 1.4rem;
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+    }
+
+    .about-card h4 {
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-stat {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .testimonial-card {
+      background: #ffffff;
+      padding: 1.1rem 1.2rem;
+      border-radius: 0.9rem;
+      border: 1px solid #e5e7eb;
+      font-size: 0.87rem;
+      color: #374151;
+    }
+
+    .testimonial-name {
+      margin-top: 0.7rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #111827;
+    }
+
+    .testimonial-location {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border-radius: 0.75rem;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #f9fafb;
+      border: none;
+      outline: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      margin-left: 0.75rem;
+      font-weight: 700;
+      color: #0284c7;
+      transition: transform 0.15s ease;
+    }
+
+    .faq-answer {
+      padding: 0.8rem 1rem 0.9rem;
+      font-size: 0.9rem;
+      color: #4b5563;
+      display: none;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Contact section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .contact-details {
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .contact-details p {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-highlight {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-info-item {
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-info-label {
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: #111827;
+    }
+
+    .contact-info-value {
+      font-size: 0.9rem;
+      color: #1f2937;
+    }
+
+    .contact-form {
+      background: #ffffff;
+      padding: 1.4rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .contact-form h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.7rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 0.25rem;
+      color: #374151;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.6rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* Footer */
+    footer {
+      background: #020617;
+      color: #9ca3af;
+      font-size: 0.8rem;
+      padding: 1.2rem 0;
+      margin-top: 2rem;
+    }
+
+    footer .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    footer a {
+      color: #9ca3af;
+    }
+
+    /* Mobile sticky call bar */
+    .mobile-call-bar {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-column,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.5rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .services-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .mobile-call-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #0ea5e9;
+        padding: 0.7rem 1rem;
+        z-index: 50;
+        box-shadow: 0 -4px 10px rgba(15, 23, 42, 0.3);
+        display: block;
+      }
+
+      .mobile-call-btn {
+        display: block;
+        text-align: center;
+        color: #f9fafb;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      body {
+        padding-bottom: 3rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">AAA Advanced Plumbing LLC</div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:+19186986123" class="btn-primary">Call Now</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          24/7 Emergency Plumbing · Tulsa, OK
+        </div>
+        <h1>
+          24/7 <span>Emergency Plumber</span><br />
+          for Tulsa Homes & Businesses
+        </h1>
+        <p class="hero-sub">
+          Burst pipe, clogged drain, or no hot water? Call now for fast, same‑day plumbing service
+          from licensed local pros serving Tulsa and surrounding areas.
+        </p>
+        <div class="hero-cta">
+          <a href="tel:+19186986123" class="btn-primary">Call Now for Service</a>
+          <div class="hero-phone">
+            Or call <span>(918) 698‑6123</span><br />
+            Tulsa, Oklahoma · Open 24/7
+          </div>
+        </div>
+        <div class="hero-meta">
+          <span>✓ 24/7 Emergency Response</span>
+          <span>✓ Upfront, Honest Pricing</span>
+          <span>✓ Licensed & Insured in Oklahoma</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-image-wrapper">
+          <!-- Optional hero image, you can replace the src with your own plumbing image later -->
+          <img src="plumbing-pipes-hero.jpg" alt="Licensed plumber repairing under-sink pipes for a Tulsa homeowner" />
+        </div>
+
+        <div class="hero-card">
+          <h3>Need a plumber right now?</h3>
+          <ul>
+            <li>Burst or leaking pipes</li>
+            <li>Clogged drains & backed‑up toilets</li>
+            <li>Water heater repair & replacement</li>
+            <li>Low water pressure problems</li>
+            <li>Kitchen, bathroom & laundry hookups</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>Plumbing Services in Tulsa, OK</h2>
+      <p class="section-subtitle">
+        From emergency leaks to full bathroom remodels, AAA Advanced Plumbing LLC has you covered.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-tag">Emergency · Most common</span>
+          <h3>24/7 Emergency Plumbing</h3>
+          <p>
+            Fast response for burst pipes, major leaks, and water shut‑offs
+            so you can protect your home from damage.
+          </p>
+          <div class="service-meta">Typical response time: under 60 minutes in Tulsa.</div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tag">Home · Leak repair</span>
+          <h3>Leak Detection & Repair</h3>
+          <p>
+            We locate and fix hidden leaks in walls, ceilings, and slabs
+            before they turn into expensive structural problems.
+          </p>
+          <div class="service-meta">Professional inspection and precise repairs.</div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tag">Drain · Backups</span>
+          <h3>Drain & Sewer Cleaning</h3>
+          <p>
+            Slow drains, gurgling pipes, or bad smells? We clear your
+            drains and sewer lines to restore smooth flow.
+          </p>
+          <div class="service-meta">Modern equipment for safe, thorough cleaning.</div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tag">Water · No hot water</span>
+          <h3>Water Heater Services</h3>
+          <p>
+            Repair, replacement, and new installations for tank and
+            tankless water heaters, sized correctly for your home.
+          </p>
+          <div class="service-meta">Hot water restored quickly and safely.</div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tag">Remodel · Upgrades</span>
+          <h3>Kitchen & Bathroom Plumbing</h3>
+          <p>
+            New sinks, faucets, showers, tubs, dishwashers, and more,
+            installed properly so they look great and work flawlessly.
+          </p>
+          <div class="service-meta">Perfect for remodels and upgrades.</div>
+        </div>
+
+        <div class="service-card">
+          <span class="service-tag">Commercial · Business</span>
+          <h3>Commercial Plumbing</h3>
+          <p>
+            Reliable plumbing services for offices, restaurants, and
+            small businesses that can’t afford downtime.
+          </p>
+          <div class="service-meta">Flexible scheduling to fit your hours.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container two-column">
+      <div class="about-text">
+        <h2>About AAA Advanced Plumbing LLC</h2>
+        <p class="section-subtitle">
+          Local, licensed plumbers serving Tulsa, Broken Arrow, Owasso, and surrounding areas.
+        </p>
+        <h3>Honest work, done right the first time.</h3>
+        <p>
+          AAA Advanced Plumbing LLC is a locally owned plumbing company built on
+          simple values: show up on time, communicate clearly, and treat every
+          home like it’s our own.
+        </p>
+        <p>
+          Whether you’re dealing with an unexpected emergency or planning a
+          remodel, our licensed plumbers bring years of hands‑on experience
+          to every job across Tulsa, OK.
+        </p>
+        <div class="about-points">
+          <div class="about-point">Licensed & insured in Oklahoma</div>
+          <div class="about-point">Upfront, flat‑rate pricing</div>
+          <div class="about-point">Friendly, background‑checked technicians</div>
+          <div class="about-point">Respect for your time & property</div>
+        </div>
+      </div>
+      <aside class="about-card">
+        <h4>Why homeowners choose us</h4>
+        <p>“AAA Advanced Plumbing was at my door in under an hour, fixed the leak, and left everything clean.”</p>
+        <p class="about-stat">Over 10 years serving Tulsa families and businesses.</p>
+        <p class="about-stat">Hundreds of service calls completed across Tulsa County.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <h2>What Tulsa Customers Say</h2>
+      <p class="section-subtitle">
+        Real feedback from homeowners and business owners who trust AAA Advanced Plumbing LLC.
+      </p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          “We had a burst pipe late at night and AAA Advanced Plumbing was here fast.
+          They were professional, explained everything, and the price was fair.”
+          <div class="testimonial-name">Sarah J.</div>
+          <div class="testimonial-location">Midtown Tulsa</div>
+        </div>
+        <div class="testimonial-card">
+          “Highly recommend. They replaced our old water heater, handled all the
+          cleanup, and made sure we understood the new system before they left.”
+          <div class="testimonial-name">Michael R.</div>
+          <div class="testimonial-location">Broken Arrow</div>
+        </div>
+        <div class="testimonial-card">
+          “Honest, respectful, and on time. We use AAA Advanced Plumbing for our
+          rental properties and they always take good care of our tenants.”
+          <div class="testimonial-name">Lena &amp; Mark W.</div>
+          <div class="testimonial-location">South Tulsa</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-subtitle">
+        Quick answers to common plumbing questions from homeowners in Tulsa.
+        <br />
+        Still need help?
+        <a href="#contact" style="color:#0284c7; text-decoration:underline;">Request a callback</a>.
+      </p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            How fast can you get to my home in an emergency?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            In most parts of Tulsa, we can arrive in under 60 minutes for true
+            plumbing emergencies, depending on traffic and current call volume.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you charge extra for nights and weekends?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Emergency and after‑hours calls may include an additional service fee,
+            but we always explain pricing clearly before we start any work.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Can you give prices over the phone?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            We can give ballpark estimates for common jobs over the phone, but
+            final pricing depends on what we find on‑site. You’ll always approve
+            the price before we begin.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you offer warranties on your work?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes. Most repairs and installations come with a workmanship warranty.
+            We’ll explain the details for your specific job before we leave.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Which areas around Tulsa do you serve?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            We serve Tulsa, Broken Arrow, Owasso, Bixby, Jenks, and surrounding
+            communities. If you’re nearby and not sure, just give us a call.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-details">
+        <span class="contact-highlight">Call now to schedule service in Tulsa, OK</span>
+        <h2>Contact AAA Advanced Plumbing LLC</h2>
+        <p class="section-subtitle">
+          Reach out now and a member of our team will get back to you as soon as possible.
+        </p>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-value">
+            <a href="tel:+19186986123">(918) 698‑6123</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value">
+            <a href="mailto:info@aaaplumbingtulsa.com">info@aaaplumbingtulsa.com</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Service Area</div>
+          <div class="contact-info-value">
+            Tulsa · Broken Arrow · Owasso · Bixby · Jenks · Surrounding communities
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Hours</div>
+          <div class="contact-info-value">
+            24/7 Emergency Service · Same‑day appointments available
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Request a callback</h3>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms access key -->
+          <input type="hidden" name="access_key" value="c2c59eca-2c34-4ff1-851a-8906597f5924">
+
+          <!-- Optional: subject for your email -->
+          <input type="hidden" name="subject" value="New plumbing inquiry from website">
+
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Best number to reach you"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email (optional)</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">How can we help?</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Tell us about your plumbing issue"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">
+            Submit Request
+          </button>
+
+          <div id="form-status" style="font-size: 0.8rem; margin-top: 0.5rem;"></div>
+
+          <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.5rem;">
+            By submitting, you agree to be contacted about plumbing service for this request.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> AAA Advanced Plumbing LLC · Tulsa, OK · (918) 698‑6123</div>
+      <div>Website concept by Alo Michael</div>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile call bar -->
+  <div class="mobile-call-bar">
+    <a href="tel:+19186986123" class="mobile-call-btn">
+      Call Now · (918) 698‑6123
+    </a>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // FAQ toggle logic
+    const faqItems = document.querySelectorAll(".faq-item");
+    faqItems.forEach((item) => {
+      const button = item.querySelector(".faq-question");
+      button.addEventListener("click", () => {
+        faqItems.forEach((other) => {
+          if (other !== item) {
+            other.classList.remove("open");
+          }
+        });
+        item.classList.toggle("open");
+      });
+    });
+
+    // Web3Forms: submit via fetch and stay on the same page
+    const contactForm = document.querySelector('.contact-form form');
+    const statusDiv = document.getElementById('form-status');
+
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault(); // stop normal redirect
+
+      statusDiv.style.color = '#6b7280';
+      statusDiv.textContent = 'Sending your request...';
+
+      try {
+        const formData = new FormData(contactForm);
+
+        const response = await fetch(contactForm.action, {
+          method: contactForm.method,
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          statusDiv.style.color = '#16a34a'; // green
+          statusDiv.textContent = 'Thank you. Your request has been sent. We will contact you as soon as possible.';
+          contactForm.reset();
+        } else {
+          statusDiv.style.color = '#dc2626'; // red
+          statusDiv.textContent = 'Something went wrong. Please try again in a moment.';
+        }
+      } catch (error) {
+        statusDiv.style.color = '#dc2626';
+        statusDiv.textContent = 'Network error. Please check your connection and try again.';
+      }
+    });
+  </script>
+</body>
+</html>
